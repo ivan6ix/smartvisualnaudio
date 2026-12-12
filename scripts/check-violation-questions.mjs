@@ -179,4 +179,9 @@ assert.doesNotMatch(scores, /defaultAdjustNote|defaultNote|`Question \$\{number\
 assert.match(scores, /placeholder=\{`Question \$\{questionNumber\}: reason, e\.g\. cheating – loud audio`\}/);
 assert.match(scores, /value=\{input\.note \?\? ""\}/);
 
+// The professor's live violation pop-up names the question too ("Phone Detected · Q5").
+const professorLayout = fs.readFileSync("src/pages/professor/ProfessorLayout.jsx", "utf8");
+assert.match(professorLayout, /import \{[^}]*formatViolationQuestion[^}]*\} from "\.\.\/\.\.\/lib\/violationQuestions"/, "The pop-up imports formatViolationQuestion.");
+assert.match(professorLayout, /typeLabel: formatViolationQuestion\(formatViolationType\(violation\.violation_type\), violation\.question_number \?\? null\)/, "The pop-up label carries the question number.");
+
 console.log("Violation question checks passed.");

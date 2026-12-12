@@ -11,6 +11,7 @@ import { useAuth } from "../../context/AuthContext";
 import { useTheme } from "../../context/ThemeContext";
 import useMessagePreview from "../../hooks/useMessagePreview";
 import { addViolationAlert, describeViolationPlace, formatViolationType, playViolationAlertSound, removeViolationAlert, VIOLATION_ALERT_DURATION_MS } from "../../lib/violationAlerts";
+import { formatViolationQuestion } from "../../lib/violationQuestions";
 import { hasSupabaseConfig, supabase } from "../../lib/supabase";
 
 const professorNavigation = [
@@ -162,7 +163,8 @@ function ProfessorViolationAlerts({ user }) {
       place: describeViolationPlace({ examTitle: exam.exam_title || exam.title, courseCode: course.course_code, section: course.section }),
       studentName,
       time: (Number.isNaN(createdAt.getTime()) ? new Date() : createdAt).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }),
-      typeLabel: formatViolationType(violation.violation_type),
+      // "Phone Detected · Q5": the question on screen, in the professor's numbering, when it was recorded.
+      typeLabel: formatViolationQuestion(formatViolationType(violation.violation_type), violation.question_number ?? null),
     };
     playViolationAlertSound();
     setStack((current) => addViolationAlert(current, next));
